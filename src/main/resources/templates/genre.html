@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book genres</title>
+</head>
+<body>
+    <h1>Shows books by their genre</h1>
+    <ul th:if="${genres != null}">
+        <li th:each="g : ${genres}">
+            <a th:href="@{/genre(type=${g})}"><span th:text="${g}"></span></a>
+        </li>
+    </ul>
+    <ul th:if="${books != null}">
+        <li th:each="b : ${books}">
+            <p>Title: <span th:text="${b.title}">Title: </span></p>
+            <p>Author: <span th:text="${b.author}">Author: </span></p>
+        </li>
+    </ul>
+</body>
+</html>
+
+<!-- visar böcker per genre eller lista av genre -->
